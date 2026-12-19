@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enigma Diário</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Botão Regras (canto superior direito) -->
+  <button id="btn-regras" class="btn-regras" type="button">Regras</button>
+  <div class="dica" aria-hidden="true">Primeira vez? Veja as regras</div>
+
+  <!-- Bloco do jogo, centralizado na tela -->
+  <main class="jogo">
+
+    <!-- Cabeçalho: o primeiro E é o logo, feito com barras coloridas -->
+    <header class="cabecalho">
+      <h1 class="nome" aria-label="Enigma Diário">
+        <span class="e" aria-hidden="true">
+          <i class="haste"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i>
+        </span>
+        <span class="letra" style="--i:0" aria-hidden="true">N</span>
+        <span class="letra" style="--i:1" aria-hidden="true">I</span>
+        <span class="letra" style="--i:2" aria-hidden="true">G</span>
+        <span class="letra" style="--i:3" aria-hidden="true">M</span>
+        <span class="letra" style="--i:4" aria-hidden="true">A</span>
+        <span class="letra" style="--i:5" aria-hidden="true">&nbsp;</span>
+        <span class="letra" style="--i:6" aria-hidden="true">D</span>
+        <span class="letra" style="--i:7" aria-hidden="true">I</span>
+        <span class="letra" style="--i:8" aria-hidden="true">Á</span>
+        <span class="letra" style="--i:9" aria-hidden="true">R</span>
+        <span class="letra" style="--i:10" aria-hidden="true">I</span>
+        <span class="letra" style="--i:11" aria-hidden="true">O</span>
+      </h1>
+      <p class="subtitulo">uma palavra por dia</p>
+    </header>
+
+    <!-- Aqui o JavaScript cria a grade de quadrados -->
+    <div id="tabuleiro"></div>
+
+    <!-- Avisos: "palavra não existe", "você acertou", etc. -->
+    <p id="mensagem" role="status"></p>
+
+    <!-- Aqui o JavaScript cria o teclado na tela -->
+    <div id="teclado"></div>
+  </main>
+
+  <!-- Janela de regras -->
+  <dialog id="janela-regras" aria-labelledby="titulo-regras">
+    <button id="fechar-regras" class="fechar" type="button" aria-label="Fechar">×</button>
+    <h2 id="titulo-regras">Como jogar</h2>
+    <p>Descubra a palavra secreta de 5 letras em até 5 tentativas.</p>
+    <p>Digite uma palavra e aperte Enter. Só valem palavras que existem no dicionário, e você não precisa digitar o acento.</p>
+    <div class="exemplo"><span class="marca certo">A</span><span>Verde: a letra está na palavra e no lugar certo.</span></div>
+    <div class="exemplo"><span class="marca lugar-errado">B</span><span>Laranja: a letra está na palavra, mas em outro lugar.</span></div>
+    <div class="exemplo"><span class="marca errado">C</span><span>Vermelho: a letra não está na palavra.</span></div>
+    <p class="espaco">Não vale repetir uma palavra que você já tentou. Há uma palavra nova por dia, a mesma para todo mundo, no horário de Brasília.</p>
+    <p>Use o teclado do computador ou as teclas da tela. O botão ⌫ apaga a última letra.</p>
+    <button id="entendi" class="entendi" type="button">Entendi</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
