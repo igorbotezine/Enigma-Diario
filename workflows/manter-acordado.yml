@@ -1,0 +1,19 @@
+name: Manter o servidor acordado
+
+# O Supabase gratuito pausa o projeto depois de uma semana sem uso.
+# Este robô do GitHub faz uma consulta leve todo dia e evita isso.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar a função ping
+        run: |
+          curl -fsS -X POST "https://moxsekjyydrcljsvgcnv.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_P1p2jurcUZqvf0JVPtAC2g_UvsvIODG" \
+            -H "Content-Type: application/json" \
+            -d '{}'
