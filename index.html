@@ -36,6 +36,7 @@
         <span class="letra" style="--i:11" aria-hidden="true">O</span>
       </h1>
       <p class="subtitulo">uma palavra por dia</p>
+      <p class="instrucao">Adivinhe a palavra de 5 letras em 5 tentativas</p>
     </header>
 
     <!-- Aqui o JavaScript cria a grade de quadrados -->
@@ -52,14 +53,23 @@
   <dialog id="janela-regras" aria-labelledby="titulo-regras">
     <button id="fechar-regras" class="fechar" type="button" aria-label="Fechar">×</button>
     <h2 id="titulo-regras">Como jogar</h2>
-    <p>Descubra a palavra secreta de 5 letras em até 5 tentativas.</p>
-    <p>Digite uma palavra e aperte Enter. Só valem palavras que existem no dicionário, e você não precisa digitar o acento.</p>
-    <div class="exemplo"><span class="marca certo">A</span><span>Verde: a letra está na palavra e no lugar certo.</span></div>
-    <div class="exemplo"><span class="marca lugar-errado">B</span><span>Laranja: a letra está na palavra, mas em outro lugar.</span></div>
-    <div class="exemplo"><span class="marca errado">C</span><span>Vermelho: a letra não está na palavra.</span></div>
-    <p class="espaco">Não vale repetir uma palavra que você já tentou. Há uma palavra nova por dia, a mesma para todo mundo, no horário de Brasília.</p>
-    <p>Use o teclado do computador ou as teclas da tela. O botão ⌫ apaga a última letra.</p>
-    <button id="entendi" class="entendi" type="button">Entendi</button>
+    <p class="intro">Descubra a palavra de 5 letras em 5 tentativas. É uma palavra nova por dia, igual para todo mundo.</p>
+
+    <div class="ex">
+      <div class="ex-linha" aria-hidden="true"><span class="q certo">F</span><span class="q">E</span><span class="q">S</span><span class="q">T</span><span class="q">A</span></div>
+      <p><b>Verde:</b> a letra F está na palavra e no lugar certo.</p>
+    </div>
+    <div class="ex">
+      <div class="ex-linha" aria-hidden="true"><span class="q">V</span><span class="q lugar-errado">I</span><span class="q">N</span><span class="q">H</span><span class="q">O</span></div>
+      <p><b>Laranja:</b> a letra I está na palavra, mas em outro lugar.</p>
+    </div>
+    <div class="ex">
+      <div class="ex-linha" aria-hidden="true"><span class="q">P</span><span class="q">O</span><span class="q errado">R</span><span class="q">T</span><span class="q">A</span></div>
+      <p><b>Vermelho:</b> a letra R não existe na palavra.</p>
+    </div>
+
+    <p class="nota">Digite sem acento. Só valem palavras do dicionário. Você tem uma partida por dia, no horário de Brasília.</p>
+    <button id="entendi" class="entendi" type="button">Entendi, vamos jogar</button>
   </dialog>
 
   <script src="script.js"></script>

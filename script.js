@@ -476,9 +476,17 @@ function marcarRegrasVistas() {
   }
 }
 
-// Quem nunca abriu as regras recebe o efeito de chamar atenção
+// Quem nunca abriu as regras: elas se abrem sozinhas, depois da animação do título
 if (!jaViuRegras()) {
   document.body.classList.add("chama");
+
+  setTimeout(function () {
+    if (!janelaRegras.open) {
+      janelaRegras.showModal();
+      marcarRegrasVistas();
+      document.body.classList.remove("chama");
+    }
+  }, 1600);
 }
 
 btnRegras.addEventListener("click", function () {
